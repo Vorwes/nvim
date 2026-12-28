@@ -1,10 +1,16 @@
--- bootstrap lazy.nvim, LazyVim and your plugins
-require("config.lazy")
-
-if vim.g.neovide then
-  vim.o.guifont = "Iosevka Nerd Font Mono"
-  vim.g.neovide_title_background_color =
-    string.format("%x", vim.api.nvim_get_hl(0, { id = vim.api.nvim_get_hl_id_by_name("Normal") }).bg)
-
-  vim.g.neovide_title_text_color = "Dark Gunmetal"
+if vim.loader then
+	vim.loader.enable()
 end
+
+-- _G.dd = function(...)
+--     require("util.debug").dump(...)
+-- end
+-- vim.print = _G.dd
+
+_G.Craftzdog = require("craftzdog.utils")
+require("craftzdog.config.options")
+require("craftzdog.config.keymaps")
+require("craftzdog.config.autocmds")
+require("craftzdog.config.commands")
+require("craftzdog.config.workarounds")
+require("craftzdog.plugins")
