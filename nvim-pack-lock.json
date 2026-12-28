@@ -93,6 +93,10 @@
     "trouble.nvim": {
       "rev": "2013559c707ee997a205b29fb21cdde058bb9ad7",
       "src": "https://github.com/folke/trouble.nvim"
+    },
+    "vantablack.nvim": {
+      "rev": "8a05ea96343914f1001e937b4fa7d9d44b51d221",
+      "src": "https://github.com/bjarneo/vantablack.nvim"
     }
   }
 }

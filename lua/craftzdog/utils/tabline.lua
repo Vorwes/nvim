@@ -6,8 +6,30 @@ local SOLID_RIGHT_ARROW = "" -- nf-ple-lower_left_triangle (U+e0b8)
 local MAX_NAME_LENGTH = 20
 local TRUNCATE_TO = 17
 
+---Tab colors for any theme other than solarized-osaka
+local function setup_from_theme()
+	local function hl(name)
+		return vim.api.nvim_get_hl(0, { name = name, link = false })
+	end
+	local active, inactive_fg, inactive_bg = hl("TabLineSel"), hl("Comment").fg, hl("CursorLine").bg
+	vim.api.nvim_set_hl(0, "TabLineActive", { fg = active.fg, bg = active.bg, bold = true })
+	vim.api.nvim_set_hl(0, "TabLineInactive", { fg = inactive_fg, bg = inactive_bg })
+	vim.api.nvim_set_hl(0, "TabLineSepActive", { fg = active.bg, bg = "NONE" })
+	vim.api.nvim_set_hl(0, "TabLineSepInactive", { fg = inactive_bg, bg = "NONE" })
+	vim.api.nvim_set_hl(0, "TabLineFill", { bg = "NONE" })
+end
+
 ---Setup highlight groups for the tabline
 function M.setup()
+	-- Changing the colorscheme clears these groups, so set them again
+	vim.api.nvim_create_autocmd("ColorScheme", {
+		group = vim.api.nvim_create_augroup("CraftzdogTabline", { clear = true }),
+		callback = M.setup,
+	})
+	if not vim.startswith(vim.g.colors_name or "", "solarized-osaka") then
+		return setup_from_theme()
+	end
+
 	local ok, colors_mod = pcall(require, "solarized-osaka.colors")
 	if not ok then
 		vim.notify("tabline: solarized-osaka.colors not found", vim.log.levels.WARN)

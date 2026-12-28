@@ -5,6 +5,7 @@ end
 vim.pack.add({
 	-- UI
 	{ src = gh("craftzdog/solarized-osaka.nvim") },
+	{ src = gh("bjarneo/vantablack.nvim") },
 	{ src = gh("nvim-mini/mini.icons") },
 	{ src = gh("folke/snacks.nvim") },
 	{ src = gh("folke/trouble.nvim") },
